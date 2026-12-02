@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON SWARM — The Keeper's Last Stand</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #05020c;
+    color: #f2f5ff;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100%;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.35em;
+    color: #5cffef;
+    text-shadow: 0 0 18px rgba(92, 255, 239, 0.7);
+  }
+  canvas {
+    display: block;
+    width: 960px;
+    max-width: 96vw;
+    height: auto;
+    border: 1px solid #2a2350;
+    border-radius: 10px;
+    box-shadow: 0 0 60px rgba(185, 103, 255, 0.25), 0 0 24px rgba(92, 255, 239, 0.15);
+    background: #070312;
+    cursor: crosshair;
+  }
+  p.hint {
+    margin: 0;
+    font-size: 13px;
+    color: #8b93b8;
+    text-align: center;
+  }
+  p.hint b { color: #dfe6ff; }
+</style>
+</head>
+<body>
+  <h1>NEON SWARM</h1>
+  <canvas id="game" width="960" height="600"></canvas>
+  <p class="hint"><b>WASD / Arrows</b> fly &nbsp;·&nbsp; <b>Mouse</b> aim &nbsp;·&nbsp; <b>Hold click / Space</b> fire &nbsp;·&nbsp; <b>B</b> nova bomb &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute</p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
