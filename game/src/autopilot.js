@@ -5,6 +5,8 @@
 // its lives; the end pilot is reckless, so it is caught out once the waves
 // speed up — as a hurried player is.
 import { FIELD, STEP } from './config.js';
+import { createRandom } from './random.js';
+import { spawnEnemy } from './enemies.js';
 import { createPilotInput } from './input.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE } from './world.js';
 
@@ -103,6 +105,14 @@ export function stageShot(name, world) {
   if (name === 'start') {
     world.state.screen = SCREEN_TITLE;
     world.state.best = 24680;
+    // A swarm drifts behind the title so it is alive, not frozen: ten
+    // mixed enemies scattered across the field, drawn but never updated.
+    const drift = createRandom(777);
+    const kinds = ['chaser', 'weaver', 'splitter', 'sniper', 'mini', 'chaser', 'weaver', 'splitter', 'chaser', 'weaver'];
+    for (const kind of kinds) {
+      const e = spawnEnemy(kind, drift.range(60, FIELD.width - 60), drift.range(90, FIELD.height - 130), 1, drift);
+      world.state.enemies.push(e);
+    }
     // Let the starfield drift so the title is alive, not frozen.
     for (let i = 0; i < Math.floor(START_SECONDS / SAMPLE); i += 1) {
       world.update(SAMPLE, input);
@@ -118,7 +128,7 @@ export function stageShot(name, world) {
     for (let t = 0; t < 30; t += 1) {
       runSteps(world, input, 1, 0, true, 16);
       if (world.state.screen !== SCREEN_PLAY) break;
-      if (world.state.enemies.length >= 8 && world.state.score > 0) break;
+      if (world.state.enemies.length >= 12 && world.state.score > 0) break;
     }
     return { screen: SCREEN_PLAY, best: world.state.best };
   }

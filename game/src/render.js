@@ -17,11 +17,14 @@ function drawBackground(ctx, state) {
 
   // Nebula blobs.
   ctx.save();
-  ctx.globalAlpha = 0.16;
+  ctx.globalAlpha = 0.24;
   const blobs = [
     [180, 140, 150, '#b967ff'],
     [760, 420, 180, '#4dd2ff'],
     [520, 90, 110, '#ff4d6d'],
+    [420, 500, 170, '#ff7ad9'],
+    [880, 110, 130, '#ffd94d'],
+    [80, 480, 120, '#5cffef'],
   ];
   for (const [x, y, r, c] of blobs) {
     const rg = ctx.createRadialGradient(x, y, 0, x, y, r);

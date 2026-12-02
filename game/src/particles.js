@@ -14,13 +14,13 @@ export function createParticles() {
           x, y,
           vx: Math.cos(a) * v,
           vy: Math.sin(a) * v,
-          life: 0.35 + Math.random() * 0.35,
+          life: 0.5 + Math.random() * 0.5,
           age: 0,
-          size: 1.5 + Math.random() * 2.5,
+          size: 2 + Math.random() * 3.5,
           color,
         });
       }
-      if (parts.length > 400) parts.splice(0, parts.length - 400);
+      if (parts.length > 700) parts.splice(0, parts.length - 700);
     },
     ring(x, y, color, maxRadius = 90) {
       rings.push({ x, y, color, radius: 6, maxRadius, age: 0, life: 0.45 });
@@ -62,7 +62,7 @@ export function createParticles() {
         const a = 1 - r.age / r.life;
         ctx.globalAlpha = a * 0.9;
         ctx.strokeStyle = r.color;
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
         ctx.stroke();

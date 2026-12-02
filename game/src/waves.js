@@ -26,10 +26,10 @@ export function createDirector(rng) {
       this.banner = 2.2;
       this.bannerText = `WAVE ${n}`;
       this.active = true;
-      // A wave opens with a rush: the first three of the roster arrive at
+      // A wave opens with a rush: the first six of the roster arrive at
       // once, so the player is never staring at an empty field.
       if (enemies && onSpawn) {
-        for (let i = 0; i < 3 && this.queue.length > 0; i += 1) {
+        for (let i = 0; i < 6 && this.queue.length > 0; i += 1) {
           const kind = this.queue.shift();
           const at = this.edgeSpawn(rng);
           const e = spawnEnemy(kind, at.x, at.y, this.wave, rng);

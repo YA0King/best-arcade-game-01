@@ -59,17 +59,17 @@ export const POWERUP = {
 
 export const WAVES = {
   intermissionSeconds: 2.5,
-  spawnInterval: 0.7,
-  minSpawnInterval: 0.32,
+  spawnInterval: 0.45,
+  minSpawnInterval: 0.2,
 };
 
 /** Enemy roster for wave n, in spawn order. */
 export function waveRoster(n) {
   const list = [];
-  const chasers = 4 + 2 * n;
-  const weavers = 2 + n;
-  const splitters = n >= 2 ? n : 0;
-  const snipers = n >= 3 ? Math.floor(n / 2) : 0;
+  const chasers = 6 + 3 * n;
+  const weavers = 3 + 2 * n;
+  const splitters = n >= 2 ? n + 1 : 1;
+  const snipers = n >= 3 ? Math.floor(n / 2) + 1 : 0;
   for (let i = 0; i < chasers; i += 1) list.push('chaser');
   for (let i = 0; i < weavers; i += 1) list.push('weaver');
   for (let i = 0; i < splitters; i += 1) list.push('splitter');
